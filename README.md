@@ -3,7 +3,7 @@
 Extrae clips de vídeos de YouTube (mejores momentos), los guarda en disco
 y permite verlos en la web. Segunda pestaña para juntar varios clips en
 un montaje y subirlo como vídeo nuevo a YouTube. Parte de
-[repeat-one](https://github.com/volteret4/repeat-one).
+[tumtumpa](https://github.com/volteret4/tumtumpa).
 
 ## Cómo funciona
 

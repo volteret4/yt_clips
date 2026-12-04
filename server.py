@@ -438,7 +438,7 @@ a.yt-link { color: var(--accent); font-size: 12px; }
 </style>
 </head>
 <body>
-<h1>YT Clips — REPEAT-ONE</h1>
+<h1>YT Clips — tumtumpa</h1>
 <div class="tabs">
     <button class="tab-btn active" data-tab="extraer" onclick="switchTab('extraer')">Extraer</button>
     <button class="tab-btn" data-tab="montaje" onclick="switchTab('montaje')">Montaje</button>
