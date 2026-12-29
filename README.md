@@ -3,7 +3,9 @@
 Extrae clips de vídeos de YouTube (mejores momentos), los guarda en disco
 y permite verlos en la web. Segunda pestaña para juntar varios clips en
 un montaje y subirlo como vídeo nuevo a YouTube. Parte de
-[tumtumpa](https://github.com/volteret4/tumtumpa).
+[tumtumpa](https://github.com/volteret4/tumtumpa-web).
+
+**[Instalación](#instalación)** · **[Uso](#uso)** · [Documentación](https://volteret4.github.io/docs/proyectos/yt_clips/)
 
 ## Cómo funciona
 
@@ -21,6 +23,26 @@ un montaje y subirlo como vídeo nuevo a YouTube. Parte de
   la primera vez (OAuth2, ver `CLAUDE.md` para cómo crear el cliente en
   Google Cloud Console — no usa la `YOUTUBE_API_KEY` de solo lectura del
   resto del repo).
+
+## Instalación
+
+Necesitas Docker.
+
+```bash
+git clone https://github.com/volteret4/yt_clips.git && cd yt_clips && cp .env.example .env
+```
+
+```bash
+mkdir -p clips sources montages && touch clips.db
+```
+
+```bash
+docker build -t yt-clips .
+```
+
+```bash
+docker run -d --name yt-clips --restart unless-stopped --env-file .env -v "$PWD/clips.db:/app/clips.db" -v "$PWD/clips:/app/clips" -v "$PWD/sources:/app/sources" -v "$PWD/montages:/app/montages" -p 5000:5000 yt-clips
+```
 
 ## Variables de entorno
 
@@ -45,6 +67,10 @@ cómo exportarlas). Vacío por defecto, funciona igual sin cookies hasta
 que YouTube empiece a pedir verificación.
 
 ## Uso
+
+Abre <http://localhost:5000>. En **Extraer**, pega el enlace de un vídeo y los tiempos de inicio y fin. En **Montaje**, elige varios clips y júntalos; si conectas una cuenta de YouTube, puedes subir el resultado.
+
+Sin Docker (necesita `ffmpeg`):
 
 ```bash
 pip install -r requirements.txt
